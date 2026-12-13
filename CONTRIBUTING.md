@@ -4,9 +4,9 @@ Thanks for making something for Rusty. This page is everything you need to get a
 
 ## Before you start
 
-- Read the [developer docs](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/README.md), at least [Getting started](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/getting-started.md) and [Manifest and permissions](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/manifest.md).
-- Build and try your plugin first, ideally in your own repository made from the [template](https://github.com/dariussbezy/rusty-plugin-template). Its folder layout is the same as here, so moving a plugin over is a copy.
-- This repository takes script plugins (TypeScript or JavaScript) built from source. Rust/WebAssembly plugins go to the [Rusty repository](https://github.com/dariussbezy/Rusty) or your own repository's releases.
+- Read the [developer docs](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/README.md), at least [Getting started](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/getting-started.md) and [Manifest and permissions](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/manifest.md).
+- Build and try your plugin first, ideally in your own repository made from the [template](https://github.com/Rusty-Discord/rusty-plugin-template). Its folder layout is the same as here, so moving a plugin over is a copy.
+- This repository takes script plugins (TypeScript or JavaScript) built from source. Rust/WebAssembly plugins go to the [Rusty repository](https://github.com/Rusty-Discord/Rusty) or your own repository's releases.
 
 ## Rules
 

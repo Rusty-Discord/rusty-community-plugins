@@ -16,7 +16,7 @@ const option = (flag) => {
   return at === -1 ? undefined : args[at + 1];
 };
 const base = option('--base') ?? 'origin/main';
-const published = option('--published') ?? 'https://dariussbezy.github.io/rusty-community-plugins/index.json';
+const published = option('--published') ?? 'https://rusty-discord.github.io/rusty-community-plugins/index.json';
 
 /** -1, 0 or 1, comparing MAJOR.MINOR.PATCH and treating a pre-release as lower. */
 export function compareVersions(a, b) {

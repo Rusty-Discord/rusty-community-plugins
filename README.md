@@ -1,5 +1,5 @@
 <h1 align="center">Rusty Community Plugins</h1>
-<p align="center"><strong>Plugins for <a href="https://github.com/dariussbezy/Rusty">Rusty</a>, made by the community.</strong></p>
+<p align="center"><strong>Plugins for <a href="https://github.com/Rusty-Discord/Rusty">Rusty</a>, made by the community.</strong></p>
 <p align="center">Rusty is a client modification for Discord's native Phoenix client on Android and iOS.</p>
 
 ## About
@@ -11,13 +11,13 @@ This repository holds the source of community plugins for Rusty. Every plugin is
 In Discord: **Settings > Rusty > Plugins**, the gear (**Advanced**) > **Add repository**, then type:
 
 ```text
-dariussbezy/rusty-community-plugins
+Rusty-Discord/rusty-community-plugins
 ```
 
 or the index URL:
 
 ```text
-https://dariussbezy.github.io/rusty-community-plugins/index.json
+https://rusty-discord.github.io/rusty-community-plugins/index.json
 ```
 
 Newer Rusty builds add this repository by default. `index.json` at the root of this repository is the same index (CI keeps it current; don't edit it by hand).
@@ -37,11 +37,11 @@ Then install from **Browse**. Updates arrive like Rusty's own plugins.
 
 ## Add your plugin
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request that adds `plugins/<your-plugin>/`. Start from the [plugin template](https://github.com/dariussbezy/rusty-plugin-template) and the [developer docs](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/README.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request that adds `plugins/<your-plugin>/`. Start from the [plugin template](https://github.com/Rusty-Discord/rusty-plugin-template) and the [developer docs](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/README.md).
 
 ## Safety
 
-Plugins here can't read your token or password, can't send anything you didn't ask for, and ask only for the permissions they use. CI runs the same scanner Rusty runs on install, and a maintainer reads every change before it merges. Found a plugin misbehaving? [Open an issue](https://github.com/dariussbezy/rusty-community-plugins/issues/new/choose).
+Plugins here can't read your token or password, can't send anything you didn't ask for, and ask only for the permissions they use. CI runs the same scanner Rusty runs on install, and a maintainer reads every change before it merges. Found a plugin misbehaving? [Open an issue](https://github.com/Rusty-Discord/rusty-community-plugins/issues/new/choose).
 
 ## For maintainers
 
