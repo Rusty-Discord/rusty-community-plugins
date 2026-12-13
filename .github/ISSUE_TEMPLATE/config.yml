@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Rusty itself (not a community plugin)
+    url: https://github.com/dariussbezy/Rusty/issues
+    about: Bugs in Rusty, its settings or its built-in plugins

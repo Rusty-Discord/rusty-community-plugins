@@ -1,0 +1,32 @@
+# Checks a pull request: types, build, Rusty's scanner, manifests and version bumps.
+name: Validate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npm run check
+      - name: Build every plugin and run Rusty's scanner
+        run: npm run build
+      - name: Check versions and sources
+        run: node scripts/validate.mjs --base "origin/${{ github.base_ref || 'main' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: dist/

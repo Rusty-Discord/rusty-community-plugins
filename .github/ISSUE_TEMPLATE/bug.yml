@@ -1,0 +1,25 @@
+name: Plugin bug
+description: A plugin from this repository doesn't work as it should
+labels: [bug]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Its name, as in plugins/<name>
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The plugin's version, Rusty's version (Settings > Rusty), and Android or iOS
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, what happened instead. Console lines (Settings > Rusty > Console) help; remove anything private first.
+    validations:
+      required: true
