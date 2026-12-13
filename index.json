@@ -4,7 +4,7 @@
     "description": "Adds Copy text, Copy message ID and Copy author ID to the message menu",
     "author": "dariussbezy (https://github.com/dariussbezy \"GitHub\")",
     "version": "1.0.0",
-    "url": "https://dariussbezy.github.io/rusty-community-plugins/copy-tools.js",
+    "url": "https://rusty-discord.github.io/rusty-community-plugins/copy-tools.js",
     "sha256": "a1455581b2efa72bb748285959c7180450f6610d561ab31c0613841f03d573ed"
   },
   {
@@ -12,7 +12,7 @@
     "description": "Ocean, Forest, Ember and Midnight color themes for the Themes screen",
     "author": "dariussbezy (https://github.com/dariussbezy \"GitHub\")",
     "version": "1.0.1",
-    "url": "https://dariussbezy.github.io/rusty-community-plugins/rusty-color-themes.js",
+    "url": "https://rusty-discord.github.io/rusty-community-plugins/rusty-color-themes.js",
     "sha256": "1a78d3f60c0008fb3d5ad4d8e0aa35be378aefcdf1472af1253f023d2567f04a",
     "platform": "mobile",
     "type": "theme"
