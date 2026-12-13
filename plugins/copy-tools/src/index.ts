@@ -9,7 +9,7 @@ const settings = phoenix.settings.define({
 
 function copied(value: string, what: string) {
   phoenix.ui.copy(value);
-  phoenix.ui.toast(`Copied ${what}`);
+  phoenix.ui.toast(`Copied ${what}!`);
 }
 
 phoenix.ui.addMessageAction({
