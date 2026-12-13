@@ -20,6 +20,8 @@ or the index URL:
 https://dariussbezy.github.io/rusty-community-plugins/index.json
 ```
 
+Newer Rusty builds add this repository by default. `index.json` at the root of this repository is the same index (CI keeps it current; don't edit it by hand).
+
 Then install from **Browse**. Updates arrive like Rusty's own plugins.
 
 ## Plugins
