@@ -62,6 +62,10 @@ A pull request that breaks any of these is closed.
 
 Change the files under `plugins/<name>/` and raise `version` in its `manifest.ts`. CI refuses a change that doesn't raise it above the published version, because Rusty offers updates by version.
 
+To keep the version you are replacing in Rusty's version picker, first save its published bundle as `plugins/<name>/versions/<old version>.js` (`npm run build <name>` before your change writes it to `dist/<name>.js`). The index then lists every kept version under `versions`, with `latest` pointing at the new one.
+
+A theme plugin can say what it brings with `contains` in `manifest.ts`: any of `colors`, `icons`, `fonts` and `emojis`, shown on its card, and `plugin` when it also does more than theming, so it is listed on the Plugins page too.
+
 Only the plugin's authors and maintainers change a plugin. To fix someone else's, open an issue or tag them in your pull request.
 
 ## What CI checks

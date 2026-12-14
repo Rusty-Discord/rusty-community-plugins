@@ -6,5 +6,8 @@ declare namespace Phoenix {
     contributors?: string[];
     /// `"theme"` for a theme plugin, so Browse lists it with themes (Rusty builds that read it).
     type?: "theme";
+    /// What it brings, shown on its card: `colors`, `icons`, `fonts` and `emojis` put it under
+    /// Themes, and `plugin` also keeps a theme plugin on the Plugins page.
+    contains?: ("colors" | "icons" | "fonts" | "emojis" | "plugin")[];
   }
 }

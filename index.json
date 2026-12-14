@@ -9,12 +9,28 @@
   },
   {
     "name": "rusty-color-themes",
-    "description": "Ocean, Forest, Ember and Midnight color themes for the Themes screen",
+    "description": "12 color themes for the Themes screen: Ocean, Forest, Ember, Rose, Grape, Sunset, Mint, Crimson, Sand, Arctic, Slate and Lime",
     "author": "dariussbezy (https://github.com/dariussbezy \"GitHub\")",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "url": "https://rusty-discord.github.io/rusty-community-plugins/rusty-color-themes.js",
-    "sha256": "1a78d3f60c0008fb3d5ad4d8e0aa35be378aefcdf1472af1253f023d2567f04a",
+    "sha256": "b0ed37d2101ef63d5dcad3a1c6295a77541aca82f64105c93511652751e21f1e",
     "platform": "mobile",
-    "type": "theme"
+    "type": "theme",
+    "contains": [
+      "colors"
+    ],
+    "channels": {
+      "latest": "1.1.0"
+    },
+    "versions": {
+      "1.1.0": {
+        "url": "https://rusty-discord.github.io/rusty-community-plugins/rusty-color-themes-1.1.0.js",
+        "sha256": "b0ed37d2101ef63d5dcad3a1c6295a77541aca82f64105c93511652751e21f1e"
+      },
+      "1.0.1": {
+        "url": "https://rusty-discord.github.io/rusty-community-plugins/rusty-color-themes-1.0.1.js",
+        "sha256": "1a78d3f60c0008fb3d5ad4d8e0aa35be378aefcdf1472af1253f023d2567f04a"
+      }
+    }
   }
 ]

@@ -7,7 +7,7 @@
 // Kept in step with web/tools/bundle-plugins.ts (banner) and crates/runtime/src/scan.rs (scanner) in
 // https://github.com/Rusty-Discord/Rusty.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as esbuild from 'esbuild';
 
@@ -18,6 +18,7 @@ const dist = join(root, 'dist');
 const PERMISSIONS = ['gateway', 'rewrite', 'discord', 'discord-read', 'discord-write', 'http', 'messages', 'hooks', 'native'];
 const PLATFORMS = /^(mobile|desktop|android|ios|windows|linux|macos)(-(x86|arm|i686|x86_64|armv7|arm64|aarch64))?$/;
 const NAME = /^[A-Za-z0-9_-]{1,64}$/;
+const CONTAINS = ['colors', 'icons', 'fonts', 'emojis', 'plugin'];
 const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
 // crates/runtime/src/scan.rs: text only code going after credentials has a reason to hold.
@@ -113,6 +114,9 @@ export function checkManifest(name, manifest) {
   if (manifest.enabled !== undefined && manifest.enabled !== false) errors.push('enabled may only be false');
   if (manifest.warning !== undefined && /[\r\n]/.test(manifest.warning)) errors.push('warning must be one line');
   if (manifest.type !== undefined && manifest.type !== 'theme') errors.push('type may only be "theme"');
+  for (const kind of manifest.contains ?? []) {
+    if (!CONTAINS.includes(kind)) errors.push(`contains lists ${kind}, not one of ${CONTAINS.join(', ')}`);
+  }
   return errors;
 }
 
@@ -127,6 +131,8 @@ const banner = (manifest) => {
     manifest.enabled === false && '// @enabled false',
     manifest.warning && `// @warning ${manifest.warning}`,
     manifest.minSunbird && `// @min-sunbird ${manifest.minSunbird}`,
+    manifest.type && `// @type ${manifest.type}`,
+    manifest.contains?.length > 0 && `// @contains ${manifest.contains.join(', ')}`,
     permissions.length > 0 && `// @permissions ${permissions.join(' ')}`,
   ]
     .filter(Boolean)
@@ -159,6 +165,7 @@ export async function buildOne(dir, name, out) {
   for (const what of findings.caution) console.warn(`${name}: the scanner notes it ${what}`);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, `${name}.js`), bytes);
+  const versions = archived(dir, name, out, manifest.version, bytes);
   return {
     name,
     description: manifest.description,
@@ -170,7 +177,33 @@ export async function buildOne(dir, name, out) {
     ...(manifest.platform !== undefined ? { platform: manifest.platform } : {}),
     ...(manifest.warning ? { warning: manifest.warning } : {}),
     ...(manifest.type ? { type: manifest.type } : {}),
+    ...(manifest.contains?.length ? { contains: manifest.contains } : {}),
+    ...(Object.keys(versions).length > 1
+      ? { channels: { latest: manifest.version }, versions }
+      : {}),
   };
+}
+
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/**
+ * Every version Rusty's version picker offers: the one just built, and each older bundle kept in
+ * plugins/<name>/versions/<version>.js, copied to `out` as <name>-<version>.js.
+ */
+function archived(dir, name, out, current, bytes) {
+  // Each version keeps its own file, so a link to one never changes under it.
+  writeFileSync(join(out, `${name}-${current}.js`), bytes);
+  const versions = { [current]: { url: `${name}-${current}.js`, sha256: sha256(bytes) } };
+  const kept = join(dir, name, 'versions');
+  if (!existsSync(kept)) return versions;
+  for (const file of readdirSync(kept).sort()) {
+    const version = file.replace(/\.js$/, '');
+    if (!VERSION.test(version) || version === current) continue;
+    const old = readFileSync(join(kept, file));
+    writeFileSync(join(out, `${name}-${version}.js`), old);
+    versions[version] = { url: `${name}-${version}.js`, sha256: sha256(old) };
+  }
+  return versions;
 }
 
 /** Builds `names` (all when empty) and writes index.json and external.json beside them. */
