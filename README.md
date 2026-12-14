@@ -31,7 +31,7 @@ Then install from **Browse**. Updates arrive like Rusty's own plugins.
 | Name | Description | Authors | Platforms | Version |
 | --- | --- | --- | --- | --- |
 | [Copy Tools](plugins/copy-tools) | Adds Copy text, Copy message ID and Copy author ID to the message menu | dariussbezy (https://github.com/dariussbezy "GitHub") | all | 1.0.0 |
-| [Rusty Color Themes](plugins/rusty-color-themes) | Ocean, Forest, Ember and Midnight color themes for the Themes screen | dariussbezy (https://github.com/dariussbezy "GitHub") | mobile | 1.0.1 |
+| [Rusty Color Themes](plugins/rusty-color-themes) | 12 color themes for the Themes screen: Ocean, Forest, Ember, Rose, Grape, Sunset, Mint, Crimson, Sand, Arctic, Slate and Lime | dariussbezy (https://github.com/dariussbezy "GitHub") | mobile | 1.1.0 |
 
 <!-- PLUGINS_TABLE_END -->
 
