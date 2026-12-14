@@ -117,6 +117,9 @@ export function checkManifest(name, manifest) {
   for (const kind of manifest.contains ?? []) {
     if (!CONTAINS.includes(kind)) errors.push(`contains lists ${kind}, not one of ${CONTAINS.join(', ')}`);
   }
+  if (manifest.contains?.includes('plugin') && manifest.contains.includes('emojis')) {
+    errors.push('only theme plugins bring emojis: contains can\'t list both plugin and emojis');
+  }
   return errors;
 }
 
