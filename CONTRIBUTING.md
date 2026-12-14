@@ -20,6 +20,7 @@ A pull request that breaks any of these is closed.
 6. Respect Discord's users: nothing that harasses, spams, deanonymizes or collects data about other people.
 7. You wrote it, or you have the right to submit it. Ports of Valenced or other mods' plugins credit the original authors in `author` or `contributors`, and keep their license terms.
 8. English for code, settings and UI text.
+9. Discord's native elements first: settings through `phoenix.settings.define`, pages from Discord's components (groups, table rows, switch and radio rows, buttons), toasts and sheets, `ic_mana_*` icons and Discord's colors. A custom view only where no native component can do it, with a comment saying why.
 
 ## Add a plugin
 
